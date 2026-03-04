@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airin Aesthetic Photobooth 🌸</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="aesthetic-title">Fotobooth Airin 🌸</h1>
+        <p>Atur gayamu, pilih efek, dan senyum! ✨</p>
+      </header>
+
+      <div class="booth-container">
+        <div class="control-panel">
+          <div class="control-group">
+            <label>Pilih Jumlah Foto (Grid):</label>
+            <div class="radio-tile-group">
+              <label class="tile">
+                <input type="radio" name="grid" value="1" checked />
+                <span>1</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="2" />
+                <span>2</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="3" />
+                <span>3</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="4" />
+                <span>4</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="5" />
+                <span>5</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="6" />
+                <span>6</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="7" />
+                <span>7</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="grid" value="8" />
+                <span>8</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Pilih Timer (Detik):</label>
+            <div class="radio-tile-group">
+              <label class="tile">
+                <input type="radio" name="timer" value="3" checked />
+                <span>3s</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="timer" value="5" />
+                <span>5s</span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="timer" value="10" />
+                <span>10s</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Pilih Efek Animasi:</label>
+            <div class="button-group">
+              <button onclick="setEffect('love')" class="eff-btn active">💖 Love</button>
+              <button onclick="setEffect('star')" class="eff-btn">⭐ Star</button>
+              <button onclick="setEffect('flower')" class="eff-btn">🌸 Flower</button>
+              <button onclick="setEffect('snow')" class="eff-btn">❄️ Snow</button>
+              <button onclick="setEffect('cat')" class="eff-btn">🐾 Cat</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Pilih Filter Warna:</label>
+            <div class="button-group">
+              <button onclick="setFilter('none')" class="filter-btn active">Normal</button>
+              <button onclick="setFilter('sepia(0.8)')" class="filter-btn sepia">Sepia</button>
+              <button onclick="setFilter('grayscale(1)')" class="filter-btn bw">B&W</button>
+              <button
+                onclick="setFilter('hue-rotate(300deg) brightness(1.2)')"
+                class="filter-btn pinky"
+              >
+                Pinky
+              </button>
+            </div>
+          </div>
+
+          <button id="startBtn">Mulai Sesi Foto 📸</button>
+        </div>
+
+        <div class="camera-panel">
+          <div class="camera-wrapper">
+            <div id="countdown"></div>
+            <video id="video" autoplay playsinline></video>
+            <div id="fx-layer"></div>
+          </div>
+          <p id="status-text">Siapkan pose terbaikmu!</p>
+        </div>
+      </div>
+
+      <canvas id="mainCanvas" style="display: none"></canvas>
+
+      <div class="gallery-section">
+        <h3>✨ Hasil Grid Estetik Airin ✨</h3>
+        <div id="gallery"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
